@@ -16,7 +16,7 @@
 					{{{ if ./bgColor }}}background-color: {./bgColor};{{{ end }}}
 					color: {./color};">
 				{{{ if !./link }}}
-				<span style="color: {./color}; top: 90px; right: 10px;" class="position-absolute opacity-75 badge {./unread-class}"><i class="fa fa-book" data-bs-toggle="tooltip" title="[[global:topics]]"></i> <span title="{./totalTopicCount}">{humanReadableNumber(./totalTopicCount)}</span>&nbsp; <i class="fa fa-pencil" data-bs-toggle="tooltip" title="[[global:posts]]"></i> <span title="{./totalPostCount}">{humanReadableNumber(./totalPostCount)}</span></span>
+				<span style="color: {./color}; top: 90px; right: 10px;" class="position-absolute opacity-75 badge {./unread-class}"><i class="fa fa-book" data-bs-toggle="tooltip" title="{{tx("global:topics")}}"></i> <span title="{./totalTopicCount}">{humanReadableNumber(./totalTopicCount)}</span>&nbsp; <i class="fa fa-pencil" data-bs-toggle="tooltip" title="{{tx("global:posts")}}"></i> <span title="{./totalPostCount}">{humanReadableNumber(./totalPostCount)}</span></span>
 				{{{ end }}}
 
 				{{{ if ./icon }}}
@@ -58,7 +58,7 @@
 				</div>
 				<span class="pull-right post-preview-footer overflow-hidden position-relative opacity-75 mt-2 small">
 					<span class="timeago" title="{./timestampISO}"></span> &bull;
-					<a href="{config.relative_path}/topic/{./topic.slug}{{{ if ./index }}}/{./index}{{{ end }}}">[[global:read-more]]</a>
+					<a href="{config.relative_path}/topic/{./topic.slug}{{{ if ./index }}}/{./index}{{{ end }}}">{{tx("global:read-more")}}</a>
 				</span>
 			</div>
 			{{{ end }}}

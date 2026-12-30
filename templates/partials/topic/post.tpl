@@ -17,7 +17,7 @@
 							<div>
 								{{{ if posts.user.banned }}}
 								<div class="text-center">
-									<span class="badge bg-danger">[[user:banned]]</span>
+									<span class="badge bg-danger">{{tx("user:banned")}}</span>
 								</div>
 								{{{ end }}}
 							</div>
@@ -28,10 +28,10 @@
 							<h1 class="topic-title">
 								<div component="post/header" class="topic-title">
 									<div component="topic/labels" class="d-inline-flex gap-2 {{{ if (!scheduled && (!pinned && (!locked && (!oldCid && !icons.length)))) }}}hidden{{{ end }}}">
-										<i component="topic/scheduled" class="fa fa-clock-o <!-- IF !scheduled -->hidden<!-- ENDIF !scheduled -->" title="[[topic:scheduled]]"></i>
-										<i component="topic/pinned" class="fa fa-thumb-tack <!-- IF (scheduled || !pinned) -->hidden<!-- ENDIF (scheduled || !pinned) -->" title="{{{ if !pinExpiry }}}[[topic:pinned]]{{{ else }}}[[topic:pinned-with-expiry, {pinExpiryISO}]]{{{ end }}}"></i>
-										<i component="topic/locked" class="fa fa-lock <!-- IF !locked -->hidden<!-- ENDIF !locked -->" title="[[topic:locked]]"></i>
-										<i class="fa fa-arrow-circle-right <!-- IF !oldCid -->hidden<!-- ENDIF !oldCid -->" title="{{{ if privileges.isAdminOrMod }}}[[topic:moved-from, {oldCategory.name}]]{{{ else }}}[[topic:moved]]{{{ end }}}"></i>
+										<i component="topic/scheduled" class="fa fa-clock-o <!-- IF !scheduled -->hidden<!-- ENDIF !scheduled -->" title="{{tx("topic:scheduled")}}"></i>
+										<i component="topic/pinned" class="fa fa-thumb-tack <!-- IF (scheduled || !pinned) -->hidden<!-- ENDIF (scheduled || !pinned) -->" title="{{{ if !pinExpiry }}}{{tx("topic:pinned")}}{{{ else }}}{{tx("topic:pinned-with-expiry", pinExpiryISO)}}{{{ end }}}"></i>
+										<i component="topic/locked" class="fa fa-lock <!-- IF !locked -->hidden<!-- ENDIF !locked -->" title="{{tx("topic:locked")}}"></i>
+										<i class="fa fa-arrow-circle-right <!-- IF !oldCid -->hidden<!-- ENDIF !oldCid -->" title="{{{ if privileges.isAdminOrMod }}}{{tx("topic:moved-from", oldCategory.name)}}{{{ else }}}{{tx("topic:moved")}}{{{ end }}}"></i>
 										{{{each icons}}}{@value}{{{end}}}
 									</div>
 									<span component="topic/title">{title}</span>
@@ -88,31 +88,31 @@
 						<!-- IF posts.user.userslug -->
 						<!-- IF loggedIn -->
 						<!-- IF !config.disableChat -->
-						<button component="post/chat" class="btn btn-sm btn-link chat" type="button" title="[[topic:chat]]"><i class="fa fa-comment"></i><span class="hidden-xs-inline"> [[topic:chat]]</span></button>
+						<button component="post/chat" class="btn btn-sm btn-link chat" type="button" title="{{tx("topic:chat")}}"><i class="fa fa-comment"></i><span class="hidden-xs-inline"> {{tx("topic:chat")}}</span></button>
 						<!-- ENDIF !config.disableChat -->
 						<!-- ENDIF loggedIn -->
 						<!-- ENDIF posts.user.userslug -->
 						<!-- ENDIF !posts.selfPost -->
 
-						<button component="post/quote" class="btn btn-sm btn-link <!-- IF !privileges.topics:reply -->hidden<!-- ENDIF !privileges.topics:reply -->" type="button" title="[[topic:quote]]"><i class="fa fa-quote-left"></i><span class="hidden-xs-inline"> [[topic:quote]]</span></button>
-						<button component="post/reply" class="btn btn-sm btn-link <!-- IF !privileges.topics:reply -->hidden<!-- ENDIF !privileges.topics:reply -->" type="button"><i class="fa fa-reply"></i><span class="hidden-xs-inline"> [[topic:reply]]</span></button>
+						<button component="post/quote" class="btn btn-sm btn-link <!-- IF !privileges.topics:reply -->hidden<!-- ENDIF !privileges.topics:reply -->" type="button" title="{{tx("topic:quote")}}"><i class="fa fa-quote-left"></i><span class="hidden-xs-inline"> {{tx("topic:quote")}}</span></button>
+						<button component="post/reply" class="btn btn-sm btn-link <!-- IF !privileges.topics:reply -->hidden<!-- ENDIF !privileges.topics:reply -->" type="button"><i class="fa fa-reply"></i><span class="hidden-xs-inline"> {{tx("topic:reply")}}</span></button>
 					</span>
 				</div>
 				<div class="d-none d-lg-flex pe-3 text-xs">
 					<div class="d-flex gap-2 align-items-center flex-nowrap">
 						{{{ if posts.user.userslug }}}
-						<span component="user/status" class="d-inline-block border border-white border-2 rounded-circle status {posts.user.status}"><span class="visually-hidden">[[global:{posts.user.status}]]</span></span>
+						<span component="user/status" class="d-inline-block border border-white border-2 rounded-circle status {posts.user.status}"><span class="visually-hidden">{{tx(concat("global:", posts.user.status))}}</span></span>
 						{{{ end }}}
 						<span class="text-nowrap" data-username="{posts.user.username}" data-uid="{posts.user.uid}">
 							{{{ if posts.user.uid }}}
 							<strong><a href="{config.relative_path}/user/{posts.user.userslug}">{posts.user.username}</a></strong> &bull; <span class="timeago" title="{posts.timestampISO}"></span>
 							{{{ else }}}
-							[[global:guest]] | <span class="timeago" title="{posts.timestampISO}"></span>
+							{{tx("global:guest")}} | <span class="timeago" title="{posts.timestampISO}"></span>
 							{{{ end }}}
 						</span>
 					</div>
 
-					<span component="post/editor" class="text-nowrap {{{ if !posts.editor.username }}} hidden{{{ end }}}">, [[global:last-edited-by, {posts.editor.username}]] <span class="timeago" title="{isoTimeToLocaleString(posts.editedISO, config.userLang)}"></span></span>
+					<span component="post/editor" class="text-nowrap {{{ if !posts.editor.username }}} hidden{{{ end }}}">, {{tx("global:last-edited-by", posts.editor.username)}} <span class="timeago" title="{isoTimeToLocaleString(posts.editedISO, config.userLang)}"></span></span>
 				</div>
 			</div>
 		</div>
