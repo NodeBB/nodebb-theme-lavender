@@ -23,10 +23,10 @@
 					</div>
 					<div class="overflow-hidden">
 						<div>
-							<i component="topic/scheduled" class="fa fa-clock-o {{{ if !topics.scheduled }}}hidden{{{ end }}}" title="[[topic:scheduled]]"></i>
-							<i component="topic/pinned" class="fa fa-thumb-tack {{{ if (topics.scheduled || !topics.pinned) }}}hidden{{{ end }}}" title="{{{ if !../pinExpiry }}}[[topic:pinned]]{{{ else }}}[[topic:pinned-with-expiry, {../pinExpiryISO}]]{{{ end }}}"></i>
-							<i component="topic/locked" class="fa fa-lock {{{ if !topics.locked }}}hidden{{{ end }}}" title="[[topic:locked]]"></i>
-							<i component="topic/moved" class="fa fa-arrow-circle-right {{{ if !topics.oldCid }}}hidden{{{ end }}}" title="[[topic:moved]]"></i>
+							<i component="topic/scheduled" class="fa fa-clock-o {{{ if !topics.scheduled }}}hidden{{{ end }}}" title="{{tx("topic:scheduled")}}"></i>
+							<i component="topic/pinned" class="fa fa-thumb-tack {{{ if (topics.scheduled || !topics.pinned) }}}hidden{{{ end }}}" title="{{{ if !../pinExpiry }}}{{tx("topic:pinned")}}{{{ else }}}{{tx("topic:pinned-with-expiry", ../pinExpiryISO)}}{{{ end }}}"></i>
+							<i component="topic/locked" class="fa fa-lock {{{ if !topics.locked }}}hidden{{{ end }}}" title="{{tx("topic:locked")}}"></i>
+							<i component="topic/moved" class="fa fa-arrow-circle-right {{{ if !topics.oldCid }}}hidden{{{ end }}}" title="{{tx("topic:moved")}}"></i>
 							{{{each topics.icons}}}{@value}{{{end}}}
 
 							{{{ if topics.noAnchor }}}
@@ -60,22 +60,22 @@
 
 				<div class="col-1 text-center category-stat hidden-xs stats-votes">
 					<strong class="fs-3 text-nowrap" title="{topics.votes}">{humanReadableNumber(topics.votes)}</strong><br />
-					<small class="text-muted text-nowrap">[[global:votes]]</small>
+					<small class="text-muted text-nowrap">{{tx("global:votes")}}</small>
 				</div>
 
 				<div class="col-1 text-center category-stat hidden-xs stats-postcount">
 					<strong class="fs-3 text-nowrap" title="{topics.postcount}">{humanReadableNumber(topics.postcount)}</strong><br />
-					<small class="text-muted text-nowrap">[[global:posts]]</small>
+					<small class="text-muted text-nowrap">{{tx("global:posts")}}</small>
 				</div>
 
 				<div class="col-1 text-center category-stat hidden-xs stats-viewcount">
 					<strong class="fs-3 text-nowrap" title="{topics.viewcount}">{humanReadableNumber(topics.viewcount)}</strong><br />
-					<small class="text-muted text-nowrap">[[global:views]]</small>
+					<small class="text-muted text-nowrap">{{tx("global:views")}}</small>
 				</div>
 
 				<div class="col-2 category-stat replies hidden-sm d-none d-lg-flex align-items-center" component="topic/teaser">
 					{{{ if topics.unreplied }}}
-					<p class="no-replies"><a href="{config.relative_path}/topic/{topics.slug}" itemprop="url">[[category:no-replies]]</a></p>
+					<p class="no-replies"><a href="{config.relative_path}/topic/{topics.slug}" itemprop="url">{{tx("category:no-replies")}}</a></p>
 					{{{ else }}}
 					<a class="me-2" href="{{{ if ./teaser.user.userslug }}}{config.relative_path}/user/{./teaser.user.userslug}{{{ else }}}#{{{ end }}}">
 						{{buildAvatar(./teaser.user, "24px", true)}}
